@@ -1,0 +1,10 @@
+{
+  "name": "falsify-first",
+  "version": "0.1.0",
+  "description": "Falsification-first research workflow: make a vague idea precise, check the literature, try to break it, prove what survives, audit independently, report honestly. Claim ledger checked by a stdlib Python CLI.",
+  "author": {
+    "name": "Karan Singh"
+  },
+  "license": "MIT",
+  "keywords": ["research", "falsification", "proof", "audit", "claims-ledger"]
+}

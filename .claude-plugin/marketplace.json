@@ -1,0 +1,22 @@
+{
+  "name": "falsify-first",
+  "owner": {
+    "name": "Karan Singh"
+  },
+  "metadata": {
+    "description": "The falsify-first research workflow as a Claude Code plugin.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "falsify-first",
+      "source": "./",
+      "description": "Falsification-first research workflow with a machine-checked claim ledger.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Karan Singh"
+      },
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "falsify-first"
+version = "0.1.0"
+description = "A model-agnostic, falsification-first research workflow: claim ledger, stage gates and prompts for any AI agent."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Karan Singh" }]
+dependencies = []
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+ffi = "ffi.cli:main"
+
+[tool.setuptools]
+# protocol/ at the repository root is the source of truth; it is shipped inside the
+# package as ffi/protocol so that an installed `ffi` can print it.
+packages = ["ffi", "ffi.protocol"]
+
+[tool.setuptools.package-dir]
+"ffi.protocol" = "protocol"
+
+[tool.setuptools.package-data]
+"ffi.protocol" = ["*.md"]

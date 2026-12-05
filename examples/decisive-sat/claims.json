@@ -1,0 +1,469 @@
+{
+  "schema": "falsify-first/ledger@1",
+  "title": "Decisive information in SAT: a falsification-first investigation of K(F)",
+  "author": "decisive-sat author (main investigation sessions)",
+  "created": "2026-09-28",
+  "source": "Reconstructed from REPORT.md at https://github.com/karansinghneu/decisive-sat (Zenodo DOI 10.5281/zenodo.24708367). Statuses follow the report; history entries marked 'reconstructed' apply falsify-first's definitions to the report's dated notes.",
+  "claims": [
+    {
+      "id": "LITERAL",
+      "statement": "The literal K(F) (the fewest variables that must be fixed before the SAT/UNSAT outcome is inevitable regardless of the remaining variables) is 0 for every CNF formula F. K is non-degenerate only relative to a stated inference engine P (no inference, unit propagation, Gaussian elimination, ...).",
+      "status": "proved",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "n/a",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#21-why-the-literal-definition-collapses",
+          "date": "2026-09-28",
+          "note": "REPORT §2.1 and §4.1: status(F) is a constant, so an omniscient reasoner needs K = 0; a single restriction says nothing about F as a whole."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "literal idea restated as a claim (reconstructed)"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "REPORT §2.1: the literal reading collapses"
+        }
+      ]
+    },
+    {
+      "id": "STRONG",
+      "statement": "Strong hypothesis: relative to unit propagation (static or adaptive), K(F) is small (sublinear in the number of variables n) for every formula F.",
+      "status": "refuted",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "known",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "counterexample",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#43-k-necessarily-linear-in-n-unconditional",
+          "date": "2026-09-28",
+          "note": "Tseitin formulas on bounded-degree expanders (also random 3-CNF above threshold, pigeonhole) need Θ(n) decisions: fact F3 (UP decision depth ≥ resolution width − clause width) plus the linear width lower bounds of Urquhart 1987 and Ben-Sasson–Wigderson 2001 (REPORT §4.3)."
+        },
+        {
+          "kind": "proof",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#23-basic-facts-proofs-sketched-all-checked-on-thousands-of-random-instances",
+          "date": "2026-09-28",
+          "note": "F3 (width lower bound), REPORT §2.3"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "the user's strongest hypothesis, registered as a falsification target"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "refuted",
+          "reason": "linear lower bounds for every UP-based strategy (REPORT §4.3)"
+        }
+      ]
+    },
+    {
+      "id": "SB_UP",
+      "statement": "Static K relative to unit propagation is exactly the strong backdoor size sb_UP(F) of Williams, Gomes and Selman; for satisfiable F the certificate reading is their (weak) backdoor.",
+      "status": "cited",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "known",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Williams, Gomes, Selman 2003, 'Backdoors to typical case complexity', IJCAI 2003, Def. 2.4 (strong backdoor); Def. 2.3 (backdoor)",
+          "date": "2026-09-28",
+          "note": "Rediscovery: the main literature-stage finding (REPORT §1 item 1, §3, §8)."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "precise definition proposed in formalization"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "cited",
+          "reason": "literature map: identical to the WGS strong backdoor"
+        }
+      ]
+    },
+    {
+      "id": "DT_NONE",
+      "statement": "For unsatisfiable F and no propagation, adaptive K (dt_none) is the depth of a decision tree for the falsified-clause search problem, i.e. tree-like resolution depth.",
+      "status": "cited",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "known",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Lovász, Naor, Newman, Wigderson 1995, 'Search problems in the decision tree model', SIAM J. Discrete Math. 8, Appendix",
+          "date": "2026-09-28",
+          "note": "Their appendix shows a decision tree for Search(F) represents a regular resolution process (REPORT §3)."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "adaptive variant defined in formalization"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "cited",
+          "reason": "literature map: tree-like resolution"
+        }
+      ]
+    },
+    {
+      "id": "T4.4",
+      "statement": "Theorem 4.4: for a connected graph G without self-loops, with cyclomatic number c, and its Tseitin formula T(G, χ): sb_UP = c for every charge; for even total charge wb_UP = dt_UP = c; for odd total charge dt_UP = g_forest(G) and dt_none = g_edgeless(G); sb = dt = 0 under UP plus Gaussian elimination; and 1 + ⌈log₂ c⌉ ≤ g_forest(G) ≤ c for c ≥ 1.",
+      "status": "proved",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "partly-known",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#44-theorem-exact-tseitin-characterization-proved-and-machine-checked",
+          "date": "2026-11-30",
+          "note": "Full proof added 2026-11-30, replacing the first version's sketch."
+        },
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/tests/test_tseitin_game.py",
+          "date": "2026-09-28",
+          "command": "python3 -m pytest -q tests/test_tseitin_game.py",
+          "note": "Author's machine check of all parts on 12 graph types. Re-run by a reproducibility auditor in a clean clone on 2026-11-30 (all 27 repository tests pass); that re-run reuses the author's code, so it is not an independent verification."
+        },
+        {
+          "kind": "citation",
+          "locator": "Laitinen, Junttila, Niemelä 2012 (CP), Thm 1; Gwynne, Kullmann 2014 (LATA), Thm 4.6 and Lemma 7.1",
+          "date": "2026-11-29",
+          "note": "Together these imply the upper bound sb_UP ≤ c; the exact equalities were not found in the literature (REPORT §8.1)."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "suggested by exact computation on Tseitin formulas"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "incomplete",
+          "reason": "first version gave a proof sketch only; under falsify-first rules a sketch is 'incomplete' (reconstructed)"
+        },
+        {
+          "date": "2026-11-30",
+          "from": "incomplete",
+          "to": "proved",
+          "reason": "full proof written (§4.4); implicit hypothesis 'no self-loops' and the degree-0 convention stated"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "statement": "Theorem C1: g_forest(C_k × K₂) = 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉ for every k ≥ 3, and g_forest(P_L × K₂) = ⌈log₂ L⌉ + ⌈log₂(L/3)⌉ for L ≥ 2; i.e. the exact adaptive UP decision depth of odd Tseitin formulas on circular ladders.",
+      "status": "proved",
+      "author": "ladders auditor (independent audit session, 2026-11-30)",
+      "novelty": "not-found",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#6-strongest-surviving-conjectures-and-statements",
+          "date": "2026-11-30",
+          "note": "Hand proof (weight function and halving lemma) written by the ladders auditor. NO EXTERNAL READER YET, so this claim cannot pass the audit gate."
+        },
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/independent/ladders/circ.log",
+          "date": "2026-11-30",
+          "command": "cd independent/ladders && python run_ladders.py circ 3 24",
+          "note": "Second exact solver written from scratch (shares no code with decisive_sat/): agrees for k = 3..34 and segments L = 2..36. Evidence for the proof, not part of it."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "conjectured from exact values on small ladders (first version)"
+        },
+        {
+          "date": "2026-11-30",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "hand proof written during the independent audit; author of the proof is the ladders auditor; no external reader yet"
+        }
+      ]
+    },
+    {
+      "id": "EDGE_RANK",
+      "statement": "g_edgeless(G) equals the edge-ranking number χ'_r(G) = td(L(G)); with Galesi–Talebanfard–Torán Thm 10 this gives: the resolution depth of an odd Tseitin formula T(G, χ) equals χ'_r(G).",
+      "status": "cited",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "not-found",
+      "created": "2026-11-29",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Galesi, Talebanfard, Torán 2020, 'Cops-robber games and the resolution of Tseitin formulas', ACM TOCT 12(2), Thm 10 and Prop. 12",
+          "date": "2026-11-29",
+          "note": "The identification is one line (identical recursions, L(G) − w_e = L(G − e)); GTT do not state it (REPORT §8.1)."
+        },
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/results/prior_art/summary_raw.txt",
+          "date": "2026-11-29",
+          "command": "python3 -m decisive_sat.prior_art_summary",
+          "note": "g_edgeless == edge_rank: 1119 exact checks, 0 counterexamples."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-29",
+          "from": null,
+          "to": "conjecture",
+          "reason": "noticed during the prior-art check"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "conjecture",
+          "to": "cited",
+          "reason": "follows from GTT Thm 10 and Prop. 12"
+        }
+      ]
+    },
+    {
+      "id": "NPH_RESDEPTH",
+      "statement": "Given a graph G, deciding whether the resolution depth of T(G, χ) is at most k is NP-hard.",
+      "status": "incomplete",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "not-found",
+      "created": "2026-11-29",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Galesi, Talebanfard, Torán 2020, Thm 10",
+          "date": "2026-11-29"
+        },
+        {
+          "kind": "citation",
+          "locator": "Lam, Yue 1998, 'Edge ranking of graphs is hard', Discrete Appl. Math. 85 (title and citations only; full text not accessed)",
+          "date": "2026-11-29"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-29",
+          "from": null,
+          "to": "conjecture",
+          "reason": "corollary proposed during the prior-art check"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "conjecture",
+          "to": "cited",
+          "reason": "stated as a corollary of GTT Thm 10 and Lam–Yue 1998"
+        },
+        {
+          "date": "2026-11-30",
+          "from": "cited",
+          "to": "incomplete",
+          "reason": "external review: conditional on Lam–Yue, whose full text and exact hypotheses were not checked; holds for graph input only (for CNF input the reduction is polynomial only for maximum degree O(log |V|))"
+        }
+      ]
+    },
+    {
+      "id": "NPH_GFOREST",
+      "statement": "Open problem: computing g_forest(G) is NP-hard.",
+      "status": "conjecture",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "not-found",
+      "created": "2026-11-29",
+      "evidence": [],
+      "history": [
+        {
+          "date": "2026-11-29",
+          "from": null,
+          "to": "conjecture",
+          "reason": "open (REPORT §8.1, §9): hardness does not follow from Lam–Yue, whose base case is 'edgeless'; g_forest is computable in 2^O(c)·poly time"
+        }
+      ]
+    },
+    {
+      "id": "S5",
+      "statement": "For every graph G: tw(G) ≤ g_forest(G) + 1, and tw(G) ≤ g_forest(G) whenever g_forest(G) ≥ 2.",
+      "status": "proved",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "not-found",
+      "created": "2026-11-29",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#6-strongest-surviving-conjectures-and-statements",
+          "date": "2026-11-29",
+          "note": "S5 in REPORT §6 (edge lemma, subgraph monotonicity, induction)."
+        },
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/results/prior_art/summary_raw.txt",
+          "date": "2026-11-29",
+          "command": "python3 -m decisive_sat.prior_art_summary",
+          "note": "'g_forest >= tw when c >= 2': 5752 graphs, 0 violations."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-11-29",
+          "from": null,
+          "to": "conjecture",
+          "reason": "observed in the prior-art computations"
+        },
+        {
+          "date": "2026-11-29",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "proof written (S5)"
+        }
+      ]
+    },
+    {
+      "id": "TWINS_BLIND",
+      "statement": "SAT/UNSAT Tseitin twins (same graph, odd vs even total charge) share the unsigned variable–clause graph, the per-variable polarity counts and the 1-WL colours of the sign-blind literal–clause graph, yet one is satisfiable and the other is not.",
+      "status": "empirical",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "partly-known",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/results/matched_summary.md",
+          "date": "2026-09-28",
+          "command": "python3 -m decisive_sat.experiments matched",
+          "note": "Equal wl_hash and variable signature for every twin pair (ladders k = 3..5, random cubic n = 6..10). Peltonen–Wattenhofer 2026 give SAT/UNSAT pairs indistinguishable even by n-WL (Thm 5.3), so the phenomenon is partly known."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "construction proposed in falsification"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "empirical",
+          "reason": "machine-checked (REPORT §4.6)"
+        }
+      ]
+    },
+    {
+      "id": "TWINS_SIGNED",
+      "statement": "The Tseitin twins also share 1-WL colours when literal signs are part of the initial colouring (the unrestricted reading of the first version's 'share their 1-WL colours').",
+      "status": "refuted",
+      "author": "decisive-sat author (main investigation sessions)",
+      "novelty": "n/a",
+      "created": "2026-09-28",
+      "evidence": [
+        {
+          "kind": "counterexample",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/REPORT.md#46-identical-statistics-radically-different-k-machine-checked",
+          "date": "2026-11-30",
+          "note": "One round of sign-aware colour refinement separates the twins: at the flipped vertex the clauses forbid patterns with an even number of negations for χ = 1 and an odd number for χ = 0. Found by an external review."
+        },
+        {
+          "kind": "computation",
+          "locator": "https://github.com/karansinghneu/decisive-sat/blob/main/results/matched_summary.md",
+          "date": "2026-09-28",
+          "command": "python3 -m decisive_sat.experiments matched",
+          "note": "The original check used the sign-blind graph only."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-09-28",
+          "from": null,
+          "to": "conjecture",
+          "reason": "first version stated the twins share their 1-WL colours, without restricting to sign-blind colours (reconstructed from the 2026-11-30 correction)"
+        },
+        {
+          "date": "2026-09-28",
+          "from": "conjecture",
+          "to": "empirical",
+          "reason": "machine check (on the sign-blind graph only)"
+        },
+        {
+          "date": "2026-11-30",
+          "from": "empirical",
+          "to": "refuted",
+          "reason": "external review: sign-aware refinement separates the twins in one round"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-11-30",
+      "claims": [
+        "TWINS_SIGNED"
+      ],
+      "text": "TWINS_SIGNED downgraded empirical → refuted: the twins share only sign-blind 1-WL colours (external review)."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [
+        "NPH_RESDEPTH"
+      ],
+      "text": "NPH_RESDEPTH downgraded cited → incomplete: conditional on Lam–Yue 1998 (full text not accessed); graph input only (external review)."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [],
+      "text": "Test count is 27, not 17 (REPORT §5.2; external review)."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [],
+      "text": "The backdoor-tree leaf bound sb + 1 ≤ L ≤ 2^sb needs minimum backdoors (REPORT §3; external review)."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [],
+      "text": "The binary-search bound ⌈log₂ m⌉ needs unsatisfiability; ⌈log₂(m+1)⌉ in general (REPORT §2.2; external review)."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [
+        "T4.4"
+      ],
+      "text": "Theorem 4.4: degree-0 convention made explicit (external review); 'no self-loops' stated with the full proof."
+    },
+    {
+      "date": "2026-11-30",
+      "claims": [],
+      "text": "Renaming does not change the statistics of balanced formulas such as cubic Tseitin (REPORT §4.7; external review)."
+    }
+  ]
+}

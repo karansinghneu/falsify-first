@@ -1,0 +1,10 @@
+{
+  "stage": "audit",
+  "history": [
+    {
+      "stage": "audit",
+      "date": "2026-11-30",
+      "note": "reconstructed: stage dates before the audit were not recorded. The real project was published with C1 and other claims still lacking an independent audit; under falsify-first's gates it would still be in the audit stage."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+description: Falsification-first research workflow. Apply when investigating, testing or stress-testing a research idea, hypothesis or conjecture.
+globs:
+alwaysApply: false
+---
+
+# falsify-first
+
+Copy this file to `.cursor/rules/falsify-first.mdc` in a project that contains (or can reach) the
+falsify-first repository.
+
+Follow `AGENTS.md` at the falsify-first repository root. The rules and stage procedures are in
+`protocol/` (`rules.md`, `claim-status.md`, `01-formalize.md` … `07-publish.md`); read them there.
+
+In short: `ffi init "<idea>" --author cursor/<model>`, then loop `ffi stage` → do the stage →
+record claims with `ffi claim ...` → `ffi check` → `ffi advance`. Never edit claims.json by hand.
+Computation is never a proof; a conjecture is never a theorem. Do not audit your own claims: run
+`ffi brief` and hand `audit/BRIEF.md` to a different model.
